@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <!-- МЕДИА — единая оболочка над штатными источниками (BT/радио/USB).
+         Звук и сервисы штатные (com.bw.source / com.bw.musicservice), интерфейс наш. -->
+    <!-- v45_41 (п.2): обложка фоном на ВЕСЬ левый блок (вкл. ряд источников), scrim сверху -->
+    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="1" android:layout_marginEnd="10dp"
+        android:background="@drawable/card">
+        <ImageView android:id="@+id/media_art" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" android:background="@color/on_art_panel" />
+        <View android:id="@+id/bt_scrim" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@drawable/scrim_gradient" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:paddingLeft="12dp" android:paddingRight="12dp"
+            android:paddingTop="10dp" android:paddingBottom="10dp">
+
+         <TextView style="@style/DashHeading" android:text="Медиа" android:paddingBottom="4dp"
+             android:textColor="@color/on_art_text" />
+
+        <!-- ряд источников: тап = play-команда штатному сервису, MCU переключает канал -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+            android:orientation="horizontal">
+            <Button android:id="@+id/media_src_bt" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_margin="3dp" android:text="Bluetooth" android:textAllCaps="false"
+                android:textSize="13sp" android:textColor="@color/text" android:textStyle="bold"
+                android:letterSpacing="0" android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+            <Button android:id="@+id/media_src_radio" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_margin="3dp" android:text="Радио" android:textAllCaps="false"
+                android:textSize="13sp" android:textColor="@color/text" android:textStyle="bold"
+                android:letterSpacing="0" android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+            <Button android:id="@+id/media_src_usb" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_margin="3dp" android:text="USB"
+                android:textSize="13sp" android:textColor="@color/text" android:textStyle="bold"
+                android:letterSpacing="0" android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+        </LinearLayout>
+
+        <!-- v45_38 (п.6): now-playing BT — обложка фоном на всю высоту + scrim,
+             слева транспорт + «нравится», по центру трек, справа очередь ЯМ -->
+        <FrameLayout android:id="@+id/media_now_group" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:layout_marginTop="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+                <!-- слева: транспорт + нравится -->
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginRight="14dp" android:orientation="vertical" android:gravity="center">
+                     <ImageButton android:id="@+id/media_prev" android:layout_width="64dp" android:layout_height="48dp"
+                         style="@style/DashTransport" android:src="@drawable/ic_dash_prev" android:contentDescription="Предыдущий трек" />
+                     <ImageButton android:id="@+id/media_play" android:layout_width="64dp" android:layout_height="56dp"
+                         style="@style/DashTransport" android:src="@drawable/ic_dash_play" android:contentDescription="Воспроизвести"
+                         android:layout_marginTop="6dp" />
+                     <ImageButton android:id="@+id/media_next" android:layout_width="64dp" android:layout_height="48dp"
+                         style="@style/DashTransport" android:src="@drawable/ic_dash_skip" android:contentDescription="Следующий трек"
+                         android:layout_marginTop="6dp" />
+                    <ImageView android:id="@+id/media_bt_like" android:layout_width="64dp" android:layout_height="44dp"
+                        android:layout_marginTop="6dp" android:scaleType="centerInside" android:padding="8dp"
+                        android:background="@drawable/btn_translucent" android:backgroundTint="@null"
+                        android:visibility="gone" />
+                </LinearLayout>
+                <!-- центр: трек -->
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical">
+                    <TextView android:id="@+id/media_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:maxLines="2" android:ellipsize="end" android:text="ничего не играет"
+                          android:textSize="22sp" android:textColor="@color/on_art_text" android:textStyle="bold" />
+                    <TextView android:id="@+id/media_artist" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:maxLines="1" android:ellipsize="end" android:text="—"
+                         android:textSize="15sp" android:textColor="@color/on_art_dim" />
+                    <TextView android:id="@+id/media_album" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end" android:text=""
+                         android:textSize="13sp" android:textColor="@color/on_art_dim" />
+                    <TextView android:id="@+id/media_tag" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:maxLines="1" android:text="источник: —"
+                         android:textSize="12sp" android:textColor="@color/on_art_accent" android:ellipsize="end" />
+                    <SeekBar android:id="@+id/media_progress" android:layout_width="match_parent" android:layout_height="wrap_content"
+                         android:layout_marginTop="8dp" android:max="1000" android:progress="0"
+                         android:progressTint="@color/on_art_accent" android:thumbTint="@color/on_art_accent"
+                         android:progressBackgroundTint="@color/on_art_track" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView android:id="@+id/media_pos" android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="0:00" android:textSize="11sp"
+                             android:textColor="@color/on_art_dim" android:fontFeatureSettings="tnum" />
+                        <TextView android:id="@+id/media_dur" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                             android:text="0:00" android:textSize="11sp" android:textColor="@color/on_art_dim" android:fontFeatureSettings="tnum" />
+                    </LinearLayout>
+                </LinearLayout>
+                <!-- справа: очередь ЯМ -->
+                <LinearLayout android:id="@+id/bt_queue_col" android:layout_width="230dp" android:layout_height="match_parent"
+                    android:layout_marginLeft="14dp" android:orientation="vertical" android:visibility="gone">
+                     <TextView android:id="@+id/media_bt_queue_lab" style="@style/DashHeading"
+                          android:text="Очередь · 0" android:textSize="14sp" android:textColor="@color/on_art_text" />
+                    <TextView android:id="@+id/media_bt_queue_hint" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:paddingBottom="2dp" android:text="тап — перейти к треку" android:textSize="11sp"
+                         android:textColor="@color/on_art_dim" />
+                    <ScrollView android:id="@+id/media_bt_queue_scroll" android:layout_width="match_parent" android:layout_height="0dp"
+                        android:layout_weight="1" android:layout_marginTop="2dp" android:scrollbars="vertical" android:fadeScrollbars="true">
+                        <LinearLayout android:id="@+id/media_bt_queue_rows" android:layout_width="match_parent"
+                            android:layout_height="wrap_content" android:orientation="vertical" />
+                    </ScrollView>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- v45_2: радио-панель (канал RADIO): частота/RDS, шаг/поиск/скан/диапазон, пресеты MCU -->
+        <LinearLayout android:id="@+id/media_radio_group" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:layout_marginTop="8dp" android:orientation="vertical"
+            android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <TextView android:id="@+id/media_radio_freq" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                     android:text="—" android:textSize="34sp" android:textColor="@color/on_art_accent"
+                    android:fontFeatureSettings="tnum" android:textStyle="bold" />
+                <TextView android:id="@+id/media_radio_unit" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginLeft="6dp" android:text="МГц" android:textSize="12sp"
+                     android:textColor="@color/on_art_dim" />
+                <TextView android:id="@+id/media_radio_band" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginLeft="14dp" android:text="FM" android:textSize="12sp"
+                     android:textColor="@color/on_art_amber" android:textStyle="bold" />
+                <TextView android:id="@+id/media_radio_ps" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginLeft="14dp" android:maxLines="1" android:ellipsize="end"
+                     android:text="" android:textSize="14sp" android:textColor="@color/on_art_text" />
+            </LinearLayout>
+            <TextView android:id="@+id/media_radio_status" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end"
+                 android:text="—" android:textSize="12sp" android:textColor="@color/on_art_dim" />
+            <TextView android:id="@+id/media_radio_rt" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end" android:text=""
+                 android:textSize="12sp" android:textColor="@color/on_art_dim" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+                android:layout_marginTop="8dp" android:orientation="horizontal">
+                <Button android:id="@+id/media_radio_scan" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:layout_margin="3dp" android:text="Скан" android:textSize="12sp"
+                    android:textAllCaps="false" android:textColor="@color/cyan" android:textStyle="bold"
+                    android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                <Button android:id="@+id/media_radio_slot_down" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:layout_margin="3dp" android:text="Станция −" android:textSize="12sp"
+                    android:textAllCaps="false" android:textColor="@color/text" android:textStyle="bold"
+                    android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                <Button android:id="@+id/media_radio_slot_up" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:layout_margin="3dp" android:text="Станция +" android:textSize="12sp"
+                    android:textAllCaps="false" android:textColor="@color/text" android:textStyle="bold"
+                    android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                <Button android:id="@+id/media_radio_step_down" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:layout_margin="3dp" android:text="Шаг −" android:textSize="12sp"
+                    android:textAllCaps="false" android:textColor="@color/text" android:textStyle="bold"
+                    android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                <Button android:id="@+id/media_radio_step_up" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:layout_margin="3dp" android:text="Шаг +" android:textSize="12sp"
+                    android:textAllCaps="false" android:textColor="@color/text" android:textStyle="bold"
+                    android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                <Button android:id="@+id/media_radio_band_switch" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:layout_margin="3dp" android:text="FM/AM" android:textSize="12sp"
+                    android:textAllCaps="false" android:textColor="@color/text" android:textStyle="bold"
+                    android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+            </LinearLayout>
+            <Button android:id="@+id/media_radio_save" android:layout_width="match_parent" android:layout_height="40dp"
+                android:layout_marginTop="8dp" android:text="Сохранить в слот" android:textSize="12sp"
+                android:textAllCaps="false" android:textColor="@color/cyan" android:textStyle="bold"
+                android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp"
+                android:visibility="gone" />
+             <TextView android:id="@+id/media_preset_lab" style="@style/DashHeading"
+                android:layout_marginTop="10dp" android:paddingBottom="2dp"
+                  android:text="Станции · 0" android:textSize="14sp" android:textColor="@color/on_art_text" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:paddingBottom="4dp"
+                android:text="тап — слушать · долгий — убрать / сохранить в слот" android:textSize="11sp"
+                 android:textColor="@color/on_art_dim" />
+            <!-- v45_21: динамические пресеты — все слоты из MCU (строки по 3), прокрутка -->
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:layout_marginTop="2dp" android:scrollbars="vertical" android:fadeScrollbars="true">
+                <LinearLayout android:id="@+id/media_preset_grid" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+
+        <!-- v45_3: USB-панель (канал MEDIA + USB-сессия): компактный now-playing + браузер треков -->
+        <LinearLayout android:id="@+id/media_usb_group" android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:layout_marginTop="8dp" android:orientation="vertical"
+            android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/media_usb_title" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:maxLines="1" android:ellipsize="end" android:text="ничего не играет"
+                         android:textSize="16sp" android:textColor="@color/on_art_text" android:textStyle="bold" />
+                    <TextView android:id="@+id/media_usb_artist" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp" android:maxLines="1" android:ellipsize="end" android:text="—"
+                         android:textSize="13sp" android:textColor="@color/on_art_dim" />
+                </LinearLayout>
+                 <ImageButton android:id="@+id/media_usb_prev" android:layout_width="48dp" android:layout_height="44dp"
+                     style="@style/DashTransport" android:src="@drawable/ic_dash_prev" android:contentDescription="Предыдущий трек"
+                     android:layout_marginStart="6dp" />
+                 <ImageButton android:id="@+id/media_usb_play" android:layout_width="60dp" android:layout_height="44dp"
+                     style="@style/DashTransport" android:src="@drawable/ic_dash_play" android:contentDescription="Воспроизвести"
+                     android:layout_marginStart="4dp" />
+                 <ImageButton android:id="@+id/media_usb_next" android:layout_width="48dp" android:layout_height="44dp"
+                     style="@style/DashTransport" android:src="@drawable/ic_dash_skip" android:contentDescription="Следующий трек"
+                     android:layout_marginStart="4dp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="32dp"
+                android:layout_marginTop="8dp" android:orientation="horizontal" android:gravity="center_vertical">
+                <Button android:id="@+id/media_usb_back" android:layout_width="wrap_content" android:layout_height="match_parent"
+                    android:text="← Назад" android:textSize="12sp" android:textAllCaps="false"
+                    android:textColor="@color/text" android:textStyle="bold"
+                    android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:paddingLeft="10dp" android:paddingRight="10dp" />
+                <TextView android:id="@+id/media_usb_path" android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginLeft="8dp" android:maxLines="1" android:ellipsize="middle"
+                     android:text="/" android:textSize="11sp" android:textColor="@color/on_art_dim" />
+                <TextView android:id="@+id/media_usb_count" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginLeft="8dp" android:text="" android:textSize="11sp"
+                     android:textColor="@color/on_art_dim" />
+            </LinearLayout>
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:layout_marginTop="6dp" android:scrollbars="vertical" android:fadeScrollbars="true">
+                <LinearLayout android:id="@+id/media_usb_rows" android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </ScrollView>
+        </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- правая колонка: BT-состояние + живые сессии (диагностика для поля) -->
+    <LinearLayout android:layout_width="300dp" android:layout_height="match_parent" android:orientation="vertical">
+        <!-- v45_25: MODE-тумблер перенесён в НАСТРОЙКИ (ДЕБАГ); уведомления сверху, BT снизу -->
+         <LinearLayout android:id="@+id/phone_notif_card" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="2"
+            android:layout_marginBottom="10dp" android:orientation="vertical"
+             android:background="@drawable/card_click" android:tag="shadow_card" android:paddingLeft="10dp" android:paddingRight="10dp"
+            android:paddingTop="10dp" android:paddingBottom="10dp">
+             <TextView android:id="@+id/phone_notif_lab" style="@style/DashHeading"
+                 android:text="Уведомления" android:paddingBottom="4dp" />
+            <LinearLayout android:id="@+id/phone_notif_list" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+        </LinearLayout>
+        <!-- v45_38 (п.7): карточка ТЕЛЕФОН — максимум о телефоне (заряд/сеть/сигнал/модель/версия),
+             без ЯМ-инфо (лайк/очередь уехали в now-playing п.6) -->
+         <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3"
+            android:orientation="vertical"
+            android:background="@drawable/card" android:paddingLeft="10dp" android:paddingRight="10dp"
+            android:paddingTop="10dp" android:paddingBottom="10dp">
+            <TextView style="@style/DashHeading" android:text="Телефон" android:paddingBottom="4dp" />
+            <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:fadeScrollbars="false" android:scrollbarStyle="insideInset">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:paddingBottom="4dp">
+                    <TextView android:id="@+id/media_bt_state" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="18sp" android:textColor="@color/text" android:textStyle="bold" />
+                    <TextView android:id="@+id/media_bt_conn" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:text="Телефон: —"
+                        android:textSize="13sp" android:textColor="@color/dim" />
+                    <TextView android:id="@+id/media_phone_bat" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp" android:text="Заряд: —"
+                        android:textSize="15sp" android:textColor="@color/text" android:textStyle="bold" />
+                    <TextView android:id="@+id/media_phone_net" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:text="Сеть: —"
+                        android:textSize="13sp" android:textColor="@color/dim" />
+                    <TextView android:id="@+id/media_phone_ver" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp" android:text="Компаньон: —"
+                        android:textSize="12sp" android:textColor="@color/dim" />
+                    <TextView android:id="@+id/media_bt_dev" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" android:textSize="12sp" android:textColor="@color/dim"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </ScrollView>
+            <Button android:id="@+id/media_bt_settings" android:layout_width="match_parent" android:layout_height="44dp"
+                android:layout_marginTop="6dp" android:text="Настройки Bluetooth" android:textSize="13sp"
+                android:textColor="@color/cyan" android:textStyle="bold" android:textAllCaps="false"
+                android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

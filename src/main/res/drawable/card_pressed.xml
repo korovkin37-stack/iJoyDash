@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v45_27: подсветка нажатия кликабельных плашек (как у кнопок) -->
+<drawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    class="com.vinnineo.ijoydash.PaletteShape"
+    android:radius="12dp" app:paletteStrokeWidth="1dp"
+    app:paletteFill="@color/panel2" app:paletteStroke="@color/cyan" />

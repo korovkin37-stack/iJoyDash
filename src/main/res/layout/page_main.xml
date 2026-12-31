@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:baselineAligned="false"
+    android:padding="12dp">
+
+    <FrameLayout android:id="@+id/left_card"
+        android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="31"
+        android:layout_marginEnd="10dp" android:background="@drawable/card">
+        <ImageView android:id="@+id/speed_art_bg"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" android:alpha="0.30" android:visibility="gone" />
+        <View android:id="@+id/speed_scrim"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@drawable/scrim_gradient" android:visibility="gone" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:padding="12dp">
+            <TextView android:id="@+id/speed_label" style="@style/DashLabel" android:text="Скорость" />
+            <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:orientation="vertical" android:gravity="center_horizontal">
+                    <TextView android:id="@+id/tv_speed" android:layout_width="match_parent"
+                        android:layout_height="0dp" android:layout_weight="1" android:gravity="center_horizontal|bottom"
+                        android:includeFontPadding="false" android:maxLines="1"
+                        android:autoSizeTextType="uniform" android:autoSizeMinTextSize="42sp"
+                        android:autoSizeMaxTextSize="132sp" android:autoSizeStepGranularity="1sp"
+                        android:text="—" android:textColor="@color/text" android:textStyle="bold"
+                        android:fontFeatureSettings="tnum" />
+                    <TextView android:id="@+id/speed_unit" style="@style/DashLabel" android:text="км/ч" android:textSize="17sp" />
+                </LinearLayout>
+                <LinearLayout android:id="@+id/notif_popup"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:background="@drawable/card" android:visibility="gone" android:padding="10dp">
+                    <ImageView android:id="@+id/notif_popup_icon" android:layout_width="38dp"
+                        android:layout_height="38dp" android:layout_marginEnd="8dp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/notif_popup_app" style="@style/DashLabel"
+                            android:layout_width="match_parent" android:maxLines="1"
+                            android:ellipsize="end" android:textColor="@color/cyan" />
+                        <TextView android:id="@+id/notif_popup_title" style="@style/DashHeading"
+                            android:layout_width="match_parent" android:maxLines="2"
+                            android:ellipsize="end" android:layout_marginTop="3dp" />
+                        <TextView android:id="@+id/notif_popup_text" style="@style/DashLabel"
+                            android:layout_width="match_parent" android:maxLines="5"
+                            android:ellipsize="end" android:layout_marginTop="3dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal" android:gravity="center_vertical"
+                android:layout_marginTop="6dp" android:layout_marginBottom="10dp">
+                <com.vinnineo.ijoydash.ArrowView android:id="@+id/arrow_main"
+                    android:layout_width="15dp" android:layout_height="15dp" />
+                <TextView android:id="@+id/tv_flow" style="@style/DashLabel"
+                    android:layout_marginStart="6dp" android:text="Поток —" android:textStyle="bold" />
+            </LinearLayout>
+
+            <View style="@style/DashDivider" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="7dp" android:gravity="center_vertical">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/speed_climate_label" style="@style/DashLabel" android:text="Климат" />
+                    <TextView android:id="@+id/tv_temp_main" style="@style/DashHeading"
+                        android:text="—" android:textSize="28sp" android:fontFeatureSettings="tnum" />
+                </LinearLayout>
+                <com.vinnineo.ijoydash.FanBarView android:id="@+id/fan_bar_main"
+                    android:layout_width="0dp" android:layout_weight="1" android:layout_height="7dp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="5dp" android:baselineAligned="false">
+                <LinearLayout style="@style/DashClimateSlot">
+                    <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_m_0"
+                        style="@style/DashClimateIcon" app:climType="0" android:contentDescription="Кондиционер" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashClimateSlot">
+                    <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_m_1"
+                        style="@style/DashClimateIcon" app:climType="1" android:contentDescription="Авто" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashClimateSlot">
+                    <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_m_2"
+                        style="@style/DashClimateIcon" app:climType="2" android:contentDescription="Рециркуляция" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashClimateSlot">
+                    <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_m_3"
+                        style="@style/DashClimateIcon" app:climType="3" android:contentDescription="Лобовое стекло" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashClimateSlot">
+                    <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_m_4"
+                        style="@style/DashClimateIcon" app:climType="8" android:contentDescription="Обогрев" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashClimateSlot">
+                    <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_m_5"
+                        style="@style/DashClimateIcon" app:climType="6" android:contentDescription="Электронагреватель" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashClimateSlot">
+                    <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_m_6"
+                        style="@style/DashClimateIcon" app:climType="7" android:contentDescription="Направление обдува" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="44" android:layout_marginEnd="10dp" android:orientation="vertical">
+        <LinearLayout android:id="@+id/nav_card"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" android:gravity="center_vertical"
+            android:background="@drawable/card_nav" android:padding="10dp" android:visibility="gone">
+            <ImageView android:id="@+id/nav_icon" android:layout_width="38dp"
+                android:layout_height="38dp" android:layout_marginEnd="9dp" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextView android:id="@+id/nav_title" style="@style/DashHeading"
+                    android:layout_width="match_parent" android:maxLines="1" android:ellipsize="end"
+                    android:textColor="@color/on_art_accent" />
+                <TextView android:id="@+id/nav_text" style="@style/DashLabel"
+                    android:layout_width="match_parent" android:maxLines="2" android:ellipsize="end"
+                    android:textColor="@color/on_art_dim" />
+            </LinearLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/media_main_card" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginBottom="8dp"
+            android:minHeight="54dp" android:gravity="center_vertical"
+            android:background="@drawable/card_click" android:tag="shadow_card" android:padding="9dp">
+            <ImageView android:id="@+id/media_main_art" android:layout_width="40dp"
+                android:layout_height="40dp" android:scaleType="centerCrop" android:background="@drawable/group_frame" />
+            <TextView android:id="@+id/media_main_info" style="@style/DashHeading"
+                android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="9dp"
+                android:maxLines="2" android:ellipsize="end" android:text="—" />
+            <com.vinnineo.ijoydash.IconView android:id="@+id/media_main_icon"
+                android:layout_width="30dp" android:layout_height="30dp"
+                android:layout_marginStart="7dp" app:iconType="8" />
+            <ImageView android:id="@+id/media_main_like" android:layout_width="44dp" android:layout_height="44dp"
+                android:layout_marginStart="5dp" android:scaleType="centerInside" android:padding="9dp"
+                android:background="@drawable/btn" android:backgroundTint="@null" android:visibility="gone" />
+        </LinearLayout>
+        <com.vinnineo.ijoydash.ChartPanel android:id="@+id/main_chart"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="25" android:orientation="vertical">
+        <LinearLayout android:id="@+id/main_notif_card" style="@style/DashCard"
+            android:layout_height="0dp" android:layout_weight="1" android:layout_marginBottom="8dp"
+            android:background="@drawable/card_click" android:tag="shadow_card">
+            <TextView android:id="@+id/main_notif_lab" style="@style/DashHeading" android:text="Уведомления" />
+            <LinearLayout android:id="@+id/main_notif_list" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="vertical" />
+        </LinearLayout>
+        <LinearLayout android:id="@+id/trip_card" style="@style/DashCard"
+            android:background="@drawable/card_click" android:tag="shadow_card">
+            <TextView style="@style/DashHeading" android:text="Текущая поездка" />
+            <TextView style="@style/DashLabel" android:layout_marginTop="6dp" android:text="Пробег" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="bottom">
+                <TextView android:id="@+id/tv_dist" style="@style/DashMetricValue"
+                    android:layout_width="wrap_content" android:autoSizeTextType="none"
+                    android:textSize="30sp" android:textColor="@color/cyan" />
+                <TextView style="@style/DashLabel" android:text="км"
+                    android:layout_marginStart="4dp" android:layout_marginBottom="5dp" />
+            </LinearLayout>
+            <View style="@style/DashDivider" android:layout_marginTop="3dp" android:layout_marginBottom="6dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
+                <LinearLayout style="@style/DashMetric">
+                    <TextView style="@style/DashMetricLabel" android:text="Время" />
+                    <TextView android:id="@+id/tv_dur" style="@style/DashMetricValue" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashMetric">
+                    <TextView style="@style/DashMetricLabel" android:text="В движ." />
+                    <TextView android:id="@+id/tv_moving" style="@style/DashMetricValue" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashMetric">
+                    <TextView style="@style/DashMetricLabel" android:text="Средняя" />
+                    <TextView android:id="@+id/tv_avg" style="@style/DashMetricValue" />
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:baselineAligned="false">
+                <LinearLayout style="@style/DashMetric">
+                    <TextView style="@style/DashMetricLabel" android:text="Ср. в движ." />
+                    <TextView android:id="@+id/tv_avg_m" style="@style/DashMetricValue" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashMetric">
+                    <TextView style="@style/DashMetricLabel" android:text="Максимум" />
+                    <TextView android:id="@+id/tv_max" style="@style/DashMetricValue" />
+                </LinearLayout>
+                <LinearLayout style="@style/DashMetric" android:layout_gravity="bottom">
+                    <TextView style="@style/DashMetricLabel" android:text="км/ч" android:gravity="end" />
+                </LinearLayout>
+            </LinearLayout>
+            <TextView style="@style/DashLabel" android:layout_width="match_parent"
+                android:gravity="center" android:layout_marginTop="4dp" android:textSize="11sp"
+                android:text="Тап — журнал · удержание — новая поездка" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:background="@color/panel">
+    <TextView style="@style/DashHeading" android:text="iJoy Dash" android:textSize="17sp" />
+    <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+    <LinearLayout style="@style/DashSignal">
+        <View android:id="@+id/dot_car" style="@style/DashDot" />
+        <TextView style="@style/DashLabel" android:text="Авто" />
+    </LinearLayout>
+    <LinearLayout style="@style/DashSignal">
+        <View android:id="@+id/dot_phone" style="@style/DashDot" />
+        <TextView android:id="@+id/tv_phone" style="@style/DashLabel" android:text="Телефон" />
+    </LinearLayout>
+    <LinearLayout style="@style/DashSignal">
+        <View android:id="@+id/dot_remote" style="@style/DashDot" />
+        <TextView style="@style/DashLabel" android:text="Пульт" />
+    </LinearLayout>
+    <LinearLayout style="@style/DashSignal">
+        <View android:id="@+id/dot_rec" style="@style/DashDot" />
+        <TextView style="@style/DashLabel" android:text="Запись" />
+    </LinearLayout>
+    <TextView android:id="@+id/tv_clock" style="@style/DashHeading"
+        android:layout_marginStart="16dp" android:text="--:--" android:fontFeatureSettings="tnum" />
+</LinearLayout>

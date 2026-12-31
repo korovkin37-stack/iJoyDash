@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Даже светлая обложка под верхней частью градиента сохраняет контраст текста. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:angle="270" android:startColor="#A6000000" android:centerColor="#B3000000" android:endColor="#CC000000" />
+</shape>

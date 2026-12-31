@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="IconView"><attr name="iconType" format="integer" /></declare-styleable>
+    <declare-styleable name="ClimIconView"><attr name="climType" format="integer" /></declare-styleable>
+    <declare-styleable name="PaletteShape">
+        <attr name="android:radius" />
+        <attr name="paletteStrokeWidth" format="dimension" />
+        <attr name="paletteFill" format="reference|color" />
+        <attr name="paletteStroke" format="reference|color" />
+    </declare-styleable>
+</resources>

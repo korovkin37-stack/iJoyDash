@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:sharedUserId="android.uid.system"
+    package="com.vinnineo.ijoydash"
+    android:versionCode="46018"
+    android:versionName="0.46_18-theme-strokes">
+
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="28" />
+    <uses-feature android:name="android.hardware.type.automotive" android:required="false" />
+    <!-- Обновление дашборда через сессию PackageInstaller. -->
+    <uses-permission android:name="android.permission.INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <!-- Чтение данных авто -->
+    <uses-permission android:name="android.car.permission.CAR_INFO" />
+    <uses-permission android:name="android.car.permission.CAR_ENERGY" />
+    <uses-permission android:name="android.car.permission.CAR_ENERGY_PORTS" />
+    <uses-permission android:name="android.car.permission.CAR_SPEED" />
+    <uses-permission android:name="android.car.permission.CAR_DYNAMICS_STATE" />
+    <uses-permission android:name="android.car.permission.CAR_MILEAGE" />
+    <!-- Запись в приборку (эксперимент) -->
+    <uses-permission android:name="android.car.permission.CAR_INSTRUMENT_CLUSTER_CONTROL" />
+    <uses-permission android:name="android.car.permission.CAR_DISPLAY_IN_CLUSTER" />
+    <uses-permission android:name="android.car.permission.CONTROL_CAR_CLIMATE" />
+    <uses-permission android:name="android.car.permission.CAR_NAVIGATION_MANAGER" />
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- v46_1: GPS ГУ (своя позиция/скорость, без карт) -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- v42: WiFi-точка доступа (setWifiApEnabled; system uid + platform-подпись) -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.TETHER_PRIVILEGED" />
+
+    <!-- v45_1: МЕДИА — активные медиа-сессии (signature, платформенная подпись),
+         аудио-настройки авто, Bluetooth-состояние -->
+    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
+    <uses-permission android:name="android.car.permission.CAR_CONTROL_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.car.permission.CAR_CONTROL_AUDIO_VOLUME" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_PRIVILEGED" />
+    <!-- v45_13: синхронизация системного времени с телефона (компаньон), system uid -->
+    <uses-permission android:name="android.permission.SET_TIME" />
+    <!-- v45_15: принудительный вывод нашего МЕДИА поверх штатного (moveTaskToFront) -->
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <!-- v45_18: отключение штатного media-UI пока MODE ведёт к нам (без мелькания) -->
+    <uses-permission android:name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
+    <!-- v45_35: наша звонилка — штатные telecom/HFP/PBAP (system uid + платформенная подпись) -->
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.MODIFY_PHONE_STATE" />
+
+    <application
+        android:label="iJoyDash"
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:directBootAware="true">
+
+        <!-- На Android 9 android.car лежит отдельной библиотекой (/system/framework/android.car.jar),
+             без этой декларации классы android.car.* невидимы приложению -->
+        <uses-library android:name="android.car" android:required="false" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- v44_4: журнал поездок master–detail (запускается только из приложения) -->
+        <activity android:name=".TripListActivity" android:exported="false" />
+
+        <!-- v45_35: экран ТЕЛЕФОН (набор + книга); DIAL/CALL — чтобы система видела
+             в нас звонилку при назначении default dialer. Внешний запрос открывает набор. -->
+        <activity
+            android:name=".PhoneActivity"
+            android:exported="true"
+            android:launchMode="singleTask">
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.DIAL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.CALL" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="tel" />
+            </intent-filter>
+        </activity>
+
+        <!-- v45_35: оверлей звонка поверх любого экрана (поднимает наш InCallService) -->
+        <activity
+            android:name=".CallOverlayActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:excludeFromRecents="true"
+            android:taskAffinity="" />
+
+        <!-- v45_35: наш telecom InCallService — управление звонками штатным Call -->
+        <service
+            android:name=".IJoyInCallService"
+            android:exported="true"
+            android:permission="android.permission.BIND_INCALL_SERVICE">
+            <meta-data android:name="android.telecom.IN_CALL_SERVICE_UI" android:value="true" />
+            <meta-data android:name="android.telecom.INCLUDE_EXTERNAL_CALLS" android:value="true" />
+            <intent-filter>
+                <action android:name="android.telecom.InCallService" />
+            </intent-filter>
+        </service>
+
+        <!-- v45_42 (п.1): persistent SPP-слушатель (BT-линк живёт без открытого UI) -->
+        <service android:name=".LinkService" android:exported="false" />
+        <receiver android:name=".DashInstallResultReceiver" android:exported="false" />
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true"
+            android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

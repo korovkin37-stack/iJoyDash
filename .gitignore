@@ -1,0 +1,17 @@
+# build outputs
+*.apk
+*.ijapk
+*.idsig
+*.dex
+build/
+out/
+# private signing keys — never commit
+*.pk8
+*.keystore
+*.jks
+*.pem
+platform.*
+# IDE
+.idea/
+*.iml
+.DS_Store

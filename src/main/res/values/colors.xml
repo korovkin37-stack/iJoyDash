@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF0D141B</color>
+    <color name="panel">#FF17242F</color>
+    <color name="panel2">#FF20313E</color>
+    <color name="line">#FF344753</color>
+    <color name="cyan">#FF8BE7EF</color>
+    <color name="idle">#FF8EB4F3</color>
+    <color name="mint">#FF83DFB9</color>
+    <color name="amber">#FFF5C984</color>
+    <color name="red">#FFFFACAA</color>
+    <color name="text">#FFF1F6FA</color>
+    <color name="dim">#FFB5C3D0</color>
+    <color name="faint">#FF8193A3</color>
+    <!-- Эти роли ложатся на тёмный scrim или навигационную карточку во всех темах. -->
+    <color name="on_art_panel">#FF182532</color>
+    <color name="on_art_text">#FFFAFCFF</color>
+    <color name="on_art_dim">#FFE1EAF2</color>
+    <color name="on_art_accent">#FFA1E8F4</color>
+    <color name="on_art_track">#FF657383</color>
+    <color name="on_art_mint">#FF9DE9CB</color>
+    <color name="on_art_amber">#FFFFD99F</color>
+</resources>

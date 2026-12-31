@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="5dp"
+    android:background="@color/panel">
+    <LinearLayout style="@style/DashRailItem">
+        <com.vinnineo.ijoydash.IconView android:id="@+id/tab_icon_0" style="@style/DashRailIcon" app:iconType="0" />
+        <TextView android:id="@+id/tab_text_0" style="@style/DashRailLabel" android:text="Главная" />
+    </LinearLayout>
+    <LinearLayout style="@style/DashRailItem">
+        <com.vinnineo.ijoydash.IconView android:id="@+id/tab_icon_1" style="@style/DashRailIcon" app:iconType="6" />
+        <TextView android:id="@+id/tab_text_1" style="@style/DashRailLabel" android:text="Медиа" />
+    </LinearLayout>
+    <LinearLayout style="@style/DashRailItem">
+        <com.vinnineo.ijoydash.IconView android:id="@+id/tab_icon_2" style="@style/DashRailIcon" app:iconType="10" />
+        <TextView android:id="@+id/tab_text_2" style="@style/DashRailLabel" android:text="Телефон" />
+    </LinearLayout>
+    <LinearLayout style="@style/DashRailItem">
+        <com.vinnineo.ijoydash.IconView android:id="@+id/tab_icon_3" style="@style/DashRailIcon" app:iconType="1" />
+        <TextView android:id="@+id/tab_text_3" style="@style/DashRailLabel" android:text="Авто" />
+    </LinearLayout>
+    <LinearLayout style="@style/DashRailItem">
+        <com.vinnineo.ijoydash.IconView android:id="@+id/tab_icon_4" style="@style/DashRailIcon" app:iconType="5" />
+        <TextView android:id="@+id/tab_text_4" style="@style/DashRailLabel" android:text="Приложения" />
+    </LinearLayout>
+    <LinearLayout style="@style/DashRailItem" android:layout_marginBottom="0dp">
+        <com.vinnineo.ijoydash.IconView android:id="@+id/tab_icon_5" style="@style/DashRailIcon" app:iconType="2" />
+        <TextView android:id="@+id/tab_text_5" style="@style/DashRailLabel" android:text="Настройки" />
+    </LinearLayout>
+</LinearLayout>

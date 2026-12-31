@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <!-- v44_29: схема-колонка слева (двери/окна/руль) | машина на всю высоту | климат. -->
+    <!-- Легенда под машиной убрана: текстовое резюме заменено схемой, машина стала крупнее. -->
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent"
+        android:layout_weight="1" android:layout_marginEnd="10dp"
+        android:orientation="horizontal" android:background="@drawable/card"
+        android:paddingLeft="12dp" android:paddingRight="12dp"
+        android:paddingTop="10dp" android:paddingBottom="10dp">
+
+        <com.vinnineo.ijoydash.StateColumnView android:id="@+id/state_col"
+            android:layout_width="92dp" android:layout_height="match_parent"
+            android:layout_marginRight="10dp" />
+
+        <!-- колонка машины: рендер v6 на всю высоту (долгий тап = калибровка центра руля) -->
+        <com.vinnineo.ijoydash.SvgCarView android:id="@+id/car_view"
+            android:layout_width="300dp" android:layout_height="match_parent" />
+
+        <!-- климат на остаток ширины (вариант А): иконки и +/− крупнее -->
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginLeft="10dp" android:orientation="vertical">
+            <TextView style="@style/DashHeading" android:text="Климат" android:paddingBottom="4dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical" android:paddingLeft="2dp">
+                <TextView android:id="@+id/tv_clim_temp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="—" android:textSize="26sp" android:textColor="@color/text"
+                    android:fontFeatureSettings="tnum" android:textStyle="bold" />
+                <com.vinnineo.ijoydash.FanBarView android:id="@+id/fan_bar_car"
+                    android:layout_width="0dp" android:layout_height="18dp" android:layout_weight="1" android:layout_marginLeft="8dp" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:orientation="horizontal">
+                <LinearLayout android:layout_width="90dp" android:layout_height="match_parent"
+                    android:layout_marginRight="4dp" android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                        android:orientation="vertical" android:background="@drawable/group_frame" android:padding="3dp">
+                        <Button android:id="@+id/b_temp_plus" android:layout_width="match_parent" android:layout_height="0dp"
+                            android:layout_weight="1" android:text="+" android:textSize="22sp"
+                            android:textColor="@color/text" android:textStyle="bold"
+                            android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                        <Button android:id="@+id/b_temp_minus" android:layout_width="match_parent" android:layout_height="0dp"
+                            android:layout_weight="1" android:layout_marginTop="2dp" android:text="−" android:textSize="22sp"
+                            android:textColor="@color/text" android:textStyle="bold"
+                            android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+                        android:paddingTop="2dp" android:paddingBottom="2dp"
+                        android:text="Температура" android:textSize="11sp" android:textColor="@color/dim" />
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                        android:orientation="vertical" android:background="@drawable/group_frame" android:padding="3dp">
+                        <Button android:id="@+id/b_fan_plus" android:layout_width="match_parent" android:layout_height="0dp"
+                            android:layout_weight="1" android:text="+" android:textSize="22sp"
+                            android:textColor="@color/text" android:textStyle="bold"
+                            android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                        <Button android:id="@+id/b_fan_minus" android:layout_width="match_parent" android:layout_height="0dp"
+                            android:layout_weight="1" android:layout_marginTop="2dp" android:text="−" android:textSize="22sp"
+                            android:textColor="@color/text" android:textStyle="bold"
+                            android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="0dp" />
+                    </LinearLayout>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal"
+                        android:paddingTop="2dp"
+                        android:text="Вентилятор" android:textSize="11sp" android:textColor="@color/dim" />
+                </LinearLayout>
+                <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:orientation="vertical">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                        android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:layout_marginLeft="3dp" android:layout_marginRight="3dp"
+                            android:layout_marginTop="2dp" android:layout_marginBottom="2dp"
+                            android:orientation="vertical" android:gravity="center">
+                            <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_c_0"
+                                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:climType="0" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="2dp"
+                                android:text="кондей" android:textSize="10sp" android:textColor="@color/dim" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:layout_marginLeft="3dp" android:layout_marginRight="3dp"
+                            android:layout_marginTop="2dp" android:layout_marginBottom="2dp"
+                            android:orientation="vertical" android:gravity="center">
+                            <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_c_1"
+                                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:climType="1" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="2dp"
+                                android:text="авто" android:textSize="10sp" android:textColor="@color/dim" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                        android:layout_marginTop="2dp" android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:layout_marginLeft="3dp" android:layout_marginRight="3dp"
+                            android:layout_marginTop="2dp" android:layout_marginBottom="2dp"
+                            android:orientation="vertical" android:gravity="center">
+                            <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_c_2"
+                                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:climType="2" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="2dp"
+                                android:text="рецирк" android:textSize="10sp" android:textColor="@color/dim" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:layout_marginLeft="3dp" android:layout_marginRight="3dp"
+                            android:layout_marginTop="2dp" android:layout_marginBottom="2dp"
+                            android:orientation="vertical" android:gravity="center">
+                            <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_c_3"
+                                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:climType="3" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="2dp"
+                                android:text="лобовое" android:textSize="10sp" android:textColor="@color/dim" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                        android:layout_marginTop="2dp" android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:layout_marginLeft="3dp" android:layout_marginRight="3dp"
+                            android:layout_marginTop="2dp" android:layout_marginBottom="2dp"
+                            android:orientation="vertical" android:gravity="center">
+                            <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_c_4"
+                                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:climType="8" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="2dp"
+                                android:text="обогрев" android:textSize="10sp" android:textColor="@color/dim" />
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:layout_marginLeft="3dp" android:layout_marginRight="3dp"
+                            android:layout_marginTop="2dp" android:layout_marginBottom="2dp"
+                            android:orientation="vertical" android:gravity="center">
+                            <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_c_5"
+                                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:climType="6" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="2dp"
+                                android:text="РТС" android:textSize="10sp" android:textColor="@color/dim" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                        android:layout_marginTop="2dp" android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                            android:layout_marginLeft="3dp" android:layout_marginRight="3dp"
+                            android:layout_marginTop="2dp" android:layout_marginBottom="2dp"
+                            android:orientation="vertical" android:gravity="center">
+                            <com.vinnineo.ijoydash.ClimIconView android:id="@+id/clim_c_6"
+                                android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" app:climType="7" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingTop="2dp"
+                                android:text="обдув" android:textSize="10sp" android:textColor="@color/dim" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- right column: modes -->
+    <LinearLayout android:layout_width="250dp" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:layout_marginBottom="10dp" android:orientation="vertical"
+            android:background="@drawable/card" android:paddingLeft="12dp" android:paddingRight="12dp"
+            android:paddingTop="10dp" android:paddingBottom="10dp">
+            <TextView style="@style/DashHeading" android:text="Режимы" android:paddingBottom="4dp" />
+            <Button android:id="@+id/b_eps" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:layout_margin="3dp" android:text="ЭУР · —" android:textSize="12sp"
+                android:textAllCaps="false" android:textColor="@color/text" android:textStyle="bold"
+                android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="6dp" />
+            <Button android:id="@+id/b_drive" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:layout_margin="3dp" android:text="Драйв · —" android:textSize="12sp"
+                android:textAllCaps="false" android:textColor="@color/text" android:textStyle="bold"
+                android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="6dp" />
+            <Button android:id="@+id/b_regen" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+                android:layout_margin="3dp" android:text="Рекуперация · —" android:textSize="12sp"
+                android:textAllCaps="false" android:textColor="@color/text" android:textStyle="bold"
+                android:background="@drawable/btn" android:backgroundTint="@null" android:minHeight="0dp" android:padding="6dp" />
+        </LinearLayout>
+
+        <!-- v46_1: GPS ГУ — сухие данные (без карт) -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+            android:orientation="vertical" android:background="@drawable/card"
+            android:paddingLeft="12dp" android:paddingRight="12dp" android:paddingTop="10dp" android:paddingBottom="10dp">
+            <TextView android:id="@+id/gps_status" style="@style/DashHeading"
+                android:text="GPS · нет фикса" android:paddingBottom="4dp" />
+            <TextView android:id="@+id/gps_lat" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="широта —" android:textSize="13sp" android:textColor="@color/text" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/gps_lon" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="долгота —" android:textSize="13sp" android:textColor="@color/text" android:fontFeatureSettings="tnum" />
+            <TextView android:id="@+id/gps_speed" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="скорость —" android:textSize="13sp" android:textColor="@color/cyan"
+                android:fontFeatureSettings="tnum" android:textStyle="bold" />
+            <TextView android:id="@+id/gps_alt" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="высота —" android:textSize="12sp" android:textColor="@color/dim" />
+            <TextView android:id="@+id/gps_acc" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="точность —" android:textSize="12sp" android:textColor="@color/dim" />
+            <TextView android:id="@+id/gps_bear" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="курс —" android:textSize="12sp" android:textColor="@color/dim" />
+            <TextView android:id="@+id/gps_sats" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="спутники —" android:textSize="12sp" android:textColor="@color/dim" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
